@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+#define OTP_LENGTH 6
+
+void generateOTP(char* otp_buffer) {
+    char numbers[] = "0123456789";
+    srand((unsigned int)(time(NULL)));
+    for (int i = 0; i < OTP_LENGTH; i++) {
+        int random_index = rand() % (sizeof(numbers) - 1);
+        otp_buffer[i] = numbers[random_index];
+    }
+    otp_buffer[OTP_LENGTH] = '\0';
+}
+
+int main() {
+    char generated_otp[OTP_LENGTH + 1];
+    char user_input_otp[OTP_LENGTH + 1];
+
+    generateOTP(generated_otp);
+    printf("Generated OTP is: %s\n", generated_otp);
+
+    printf("Please enter the %d-digit OTP to verify: ", OTP_LENGTH);
+    scanf("%s", user_input_otp);
+
+    if (strcmp(generated_otp, user_input_otp) == 0) {
+        printf("Verification Successful: Access Granted.\n");
+    } else {
+        printf("Verification Failed: Access Denied.\n");
+    }
+
+    return 0;
+}
